@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Warna brand dari brosur: navy + oranye */
+  --color-cream: #fbf8f3;
+  --color-sand: #f3ece1;
+  --color-line: #e4dacb;
+  --color-ink: #222a5a;
+  --color-orange: #e06830;
+  --color-accent: #bf4a17;
+  --color-accent-dark: #a03c10;
+  --font-sans: var(--font-nunito);
+  --font-display: var(--font-spartan);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+}
