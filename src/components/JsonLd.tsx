@@ -1,27 +1,30 @@
 import { img, logo } from "@/lib/images";
-import { addOns, geo, instagramUrl, mapsUrl, rates, site, siteUrl } from "@/lib/site";
+import { addOnPrices, content, rateKeys, rupiah } from "@/lib/content";
+import { localePath, type Locale } from "@/lib/i18n";
+import { geo, instagramUrl, mapsUrl, prices, site, siteUrl } from "@/lib/site";
 
-const rupiah = (price: string) => Number(price.replace(/\D/g, ""));
 const abs = (path: string) => new URL(path, siteUrl).href;
 
-const offer = (name: string, price: string) => ({
+const offer = (name: string, price: number) => ({
   "@type": "Offer",
   name,
-  price: rupiah(price),
+  price,
   priceCurrency: "IDR",
 });
 
-const data = {
+const data = (locale: Locale) => {
+  const c = content[locale];
+  return {
   "@context": "https://schema.org",
   "@type": "LocalBusiness",
   "@id": abs("/#business"),
   name: site.name,
-  description: site.description,
-  url: abs("/"),
+  description: c.description,
+  url: abs(localePath(locale, "/")),
   telephone: `+${site.whatsapp}`,
   image: abs(img.storefront.src),
   logo: abs(logo.navy.src),
-  priceRange: `${rates[0].price} - ${rates[rates.length - 1].price} per malam`,
+  priceRange: `${rupiah(locale, prices.weekday)} - ${rupiah(locale, prices.peak)} ${c.perNight}`,
   currenciesAccepted: "IDR",
   address: {
     "@type": "PostalAddress",
@@ -41,17 +44,18 @@ const data = {
   },
   sameAs: [instagramUrl],
   makesOffer: [
-    ...rates.map((r) => offer(`Cat Hotel ${r.name}, per malam`, r.price)),
-    ...addOns.map((a) => offer(a.name, a.price)),
+    ...rateKeys.map((key) => offer(`Cat Hotel ${c.rateNames[key].name}, ${c.perNight}`, prices[key])),
+    ...c.hotel.addOns.map((a, i) => offer(a.name, addOnPrices[i])),
   ],
+  };
 };
 
 /** Data bisnis terstruktur supaya Google mengenali nama, alamat, dan harga. */
-export function JsonLd() {
+export function JsonLd({ locale }: { locale: Locale }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(data(locale)).replace(/</g, "\\u003c") }}
     />
   );
 }

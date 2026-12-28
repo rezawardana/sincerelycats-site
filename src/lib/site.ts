@@ -1,7 +1,7 @@
 import type { IconName } from "@/components/Icon";
 
-// Satu tempat untuk semua info bisnis (sumber: brosur resmi Sincerely, Cats).
-// Ubah harga, syarat, atau kontak di sini; semua halaman ikut berubah.
+// Info bisnis yang sama untuk semua bahasa (sumber: brosur resmi Sincerely, Cats).
+// Angka dan kontak diubah di sini; kalimatnya ada di content.ts (Indonesia dan Inggris).
 
 // Alamat website. Di Vercel terisi otomatis; isi NEXT_PUBLIC_SITE_URL jika ingin memaksa domain tertentu.
 export const siteUrl =
@@ -13,14 +13,11 @@ export const siteUrl =
 export const site = {
   name: "Sincerely, Cats",
   tagline: "Cat Hotel & Trinkets",
-  description:
-    "Cat hotel dan penitipan kucing di Tangerang Selatan. Kabin ber-AC, CCTV 24 jam, kabar harian, gratis antar-jemput di bawah 5 km. Mulai Rp 70.000 per malam.",
   whatsapp: "6287890202908",
   whatsappDisplay: "+62 878-9020-2908",
   instagram: "sincerelycats__",
   address: "Jl. Nusa Jaya No. 207B, Tangerang Selatan",
-  landmark: "deket stasiun Pd. Ranji",
-  hours: { days: "Senin–Minggu", opens: "10.00", closes: "17.00" },
+  hours: { opens: "10.00", closes: "17.00" },
 };
 
 // Titik lokasi "Sincerely Cats" di Google Maps.
@@ -33,128 +30,12 @@ export function waLink(message: string) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
-export const bookingLink = waLink(
-  [
-    "Halo Sincerely, Cats! Saya mau booking Cat Hotel.",
-    "",
-    "Nama anabul:",
-    "Umur:",
-    "Tanggal check-in:",
-    "Tanggal check-out:",
-    "Perlu antar-jemput (ya/tidak):",
-  ].join("\n"),
-);
+// Harga dalam rupiah. Urutan mengikuti nama di content.ts.
+export const prices = { weekday: 70000, weekend: 90000, peak: 100000, nailTrim: 20000, cctv: 50000 };
 
-export const nav = [
-  { href: "/", label: "Beranda" },
-  { href: "/cat-hotel", label: "Cat Hotel" },
-  { href: "/trinkets", label: "Trinkets" },
-  { href: "/kontak", label: "Kontak" },
-];
-
-export const rates = [
-  { name: "Weekday", price: "Rp 70.000", note: "Hari biasa" },
-  { name: "Weekend", price: "Rp 90.000", note: "Akhir pekan" },
-  { name: "Peak season", price: "Rp 100.000", note: "Libur sekolah, libur nasional, dan tanggal ramai" },
-];
-
-export const addOns: { icon: IconName; name: string; price: string; note: string }[] = [
-  { icon: "scissors", name: "Potong kuku", price: "Rp 20.000", note: "" },
-  { icon: "camera", name: "Akses CCTV pribadi", price: "Rp 50.000", note: "flat per 7 hari" },
-];
-
-export const facilities: { icon: IconName; title: string }[] = [
-  { icon: "cabin", title: "Kabin kayu luas" },
-  { icon: "snow", title: "Ruangan ber-AC" },
-  { icon: "camera", title: "CCTV 24 jam" },
-  { icon: "litter", title: "Pasir tofu" },
-  { icon: "sparkle", title: "Bersih tiap hari" },
-  { icon: "chat", title: "Kabar 2x sehari" },
-];
-
+export const facilityIcons: IconName[] = ["cabin", "snow", "camera", "litter", "sparkle", "chat"];
+export const bringIcons: IconName[] = ["book", "food", "carrier", "toy"];
 export const stayTimes = { checkIn: "14.00", checkOut: "12.00" };
-
-export const bringItems: { icon: IconName; title: string }[] = [
-  { icon: "book", title: "Buku vaksin" },
-  { icon: "food", title: "Makanan" },
-  { icon: "carrier", title: "Pet cargo" },
-  { icon: "toy", title: "Mainan & selimut" },
-];
-
-export const requirements = [
-  "Umur minimal 3 bulan",
-  "Bebas jamur, kutu, dan penyakit menular",
-  "Sudah vaksin, minimal yang pertama",
-  "Tidak birahi, hamil, atau menyusui",
-  "Tidak sedang berobat penyakit serius (paru, jantung, ginjal, dll.)",
-  "Sudah diberi obat kutu sebelum menginap",
-];
-
-export const care = [
-  {
-    title: "Makan dan minum",
-    items: [
-      "Pemilik menyiapkan dan membawa makanan dari rumah.",
-      "Anabul diberi makan sesuai jadwal yang disepakati.",
-      "Kami tidak menerima makanan yang perlu dimasak dulu, misalnya ayam atau ikan rebus.",
-      "Jika makanan habis selama menginap, pemilik diharapkan mengirim stok tambahan.",
-      "Boleh menitipkan snack atau vitamin, kecuali vitamin atau suplemen oral.",
-      "Air minum bersih kami sediakan.",
-    ],
-  },
-  {
-    title: "Waktu bermain",
-    items: [
-      "Anabul bermain di luar kabin saat toko tutup atau di jam istirahat.",
-      "Anabul yang agresif mungkin tidak bisa bermain di luar kabin jika berisiko bagi staf atau hewan lain.",
-    ],
-  },
-  {
-    title: "Kebersihan",
-    items: [
-      "Semua kabin disapu dan didisinfeksi setiap hari.",
-      "Mangkuk makan dan minum dicuci dan diganti setiap hari.",
-      "Litter box disekop setiap hari.",
-    ],
-  },
-  {
-    title: "Kabar untuk pemilik",
-    items: [
-      "Update kondisi anabul minimal dua kali sehari.",
-      "Pemilik bisa menjadwalkan video call dengan anabulnya selama jam operasional hotel.",
-    ],
-  },
-];
-
-export const policies = [
-  {
-    title: "Pembayaran",
-    items: [
-      "DP 50% dibayar saat reservasi.",
-      "Pembayaran melalui transfer BCA. Detail rekening kami kirim lewat WhatsApp resmi.",
-      "Sisa pembayaran dilunasi saat check-out.",
-    ],
-  },
-  {
-    title: "Ubah jadwal",
-    items: [
-      "Tidak ada biaya tambahan, selama kabin tersedia di tanggal yang diinginkan.",
-      "Maksimal 2 bulan setelah tanggal menginap awal (tidak termasuk peak season).",
-      "DP berlaku maksimal 2 bulan dari tanggal menginap awal. Masa berlaku tidak diperpanjang mengikuti tanggal baru.",
-      "DP hangus jika tanggal baru lebih dari 2 bulan setelah tanggal menginap awal.",
-      "DP hangus jika hotel penuh saat permintaan ubah jadwal diajukan, jadi sebaiknya konfirmasi tanggal baru secepatnya.",
-    ],
-  },
-  {
-    title: "Pembatalan dan refund",
-    items: [
-      "Batal minimal 7 hari sebelum tanggal menginap: DP kembali 100%.",
-      "Batal kurang dari 7 hari sebelum tanggal menginap: DP kembali 70%.",
-      "Kami berhak membatalkan reservasi jika saat pemeriksaan check-in anabul menunjukkan tanda sakit atau tidak memenuhi syarat. Dalam hal ini DP tidak dikembalikan.",
-      "Biaya administrasi refund ke bank selain BCA ditanggung pelanggan.",
-    ],
-  },
-];
 
 // Membuka tab ulasan di Google Maps.
 export const reviewsUrl =

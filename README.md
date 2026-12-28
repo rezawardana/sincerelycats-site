@@ -35,3 +35,7 @@ Setiap push ke `main` akan otomatis ter-deploy.
 ## Ulasan
 
 Ulasan di Beranda diisi manual di `reviews` pada `src/lib/site.ts` (tidak terupdate otomatis).
+
+## Dua bahasa
+
+Indonesia di `/`, Inggris di `/en`. Semua kalimat ada di `src/lib/content.ts`; angka dan kontak di `src/lib/site.ts`. Isi halaman ada di `src/views/`, file di `src/app/` hanya memanggilnya. Gambar preview Inggris (`src/app/(en)/en/opengraph-image.jpg`) memuat harga, jadi buat ulang jika harga berubah.

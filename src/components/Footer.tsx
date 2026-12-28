@@ -1,11 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { logo } from "@/lib/images";
-import { instagramUrl, mapsUrl, nav, site, waLink } from "@/lib/site";
+import { content } from "@/lib/content";
+import type { Locale } from "@/lib/i18n";
+import { navItems } from "@/lib/nav";
+import { instagramUrl, mapsUrl, site } from "@/lib/site";
 
 const external = { target: "_blank", rel: "noopener noreferrer", className: "hover:underline" };
 
-export function Footer() {
+export function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="mt-auto bg-ink text-cream">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
@@ -15,7 +18,7 @@ export function Footer() {
           <p className="text-sm text-cream/80">{site.tagline}</p>
         </div>
         <ul className="space-y-2 text-sm">
-          {nav.map((item) => (
+          {navItems(locale).map((item) => (
             <li key={item.href}>
               <Link href={item.href} className="hover:underline">
                 {item.label}
@@ -28,7 +31,7 @@ export function Footer() {
             <a href={mapsUrl} {...external}>{site.address}</a>
           </li>
           <li>
-            <a href={waLink("Halo Sincerely, Cats!")} {...external}>WhatsApp {site.whatsappDisplay}</a>
+            <a href={content[locale].hello} {...external}>WhatsApp {site.whatsappDisplay}</a>
           </li>
           <li>
             <a href={instagramUrl} {...external}>Instagram @{site.instagram}</a>
